@@ -68,6 +68,7 @@ PRODUCT_PACKAGES += \
     libuip \
     sensors.hawaii \
     libril \
+    libcapi2 \
     librpc \
     rild \
     lights.hawaii \
