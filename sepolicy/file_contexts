@@ -20,7 +20,7 @@
 /dev/bcm_irpc                                   u:object_r:radio_device:s0
 /dev/bcm_log                                    u:object_r:radio_device:s0
 /dev/bcm_security                               u:object_r:radio_device:s0
-/dev/socket/rild1                               u:object_r:rild_socket:s0
+/dev/socket/rild2                               u:object_r:rild_socket:s0
 
 ###################################
 # Dev block nodes

@@ -65,6 +65,8 @@ PRODUCT_PACKAGES += \
     hwcomposer.hawaii \
     libuip \
     sensors.hawaii \
+    libril \
+    rild \
     lights.hawaii \
     power.hawaii \
     libstagefrighthw
@@ -141,8 +143,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.multisim.simslotcount=1 \
     ro.telephony.call_ring.multiple=0 \
     camera2.portability.force_api=1 \
-    ro.sys.sdcardfs=true \
-    ro.telephony.call_ring=0
+    ro.sys.sdcardfs=true
 
 # Enable Google-specific location features,
 # like NetworkLocationProvider and LocationCollector
