@@ -61,6 +61,7 @@ PRODUCT_PACKAGES += \
     audio.primary.default \
     libaudio-resampler \
     gralloc.hawaii \
+    hwcomposer.hawaii \
     libuip \
     lights.hawaii \
     power.hawaii \
