@@ -60,6 +60,7 @@ PRODUCT_PACKAGES += \
     audio.r_submix.default \
     audio.primary.default \
     libaudio-resampler \
+    camera.hawaii \
     gralloc.hawaii \
     hwcomposer.hawaii \
     libuip \
