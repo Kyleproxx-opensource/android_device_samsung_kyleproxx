@@ -22,8 +22,8 @@
   - Apply patch *PATCH_CM-14.1.diff* to root directory of LOS-14.1 source code before build
 
 ### Other resource:
-  - Kernel source: https://github.com/ishantvivek/android_kernel_samsung_kyleproxx
-  - Vendor blobs: https://github.com/ishantvivek/android_vendor_samsung_kyleproxx
+  - Kernel source: https://github.com/Kyleproxx-opensource/android_kernel_samsung_kyleproxx
+  - Vendor blobs: https://github.com/Kyleproxx-opensource/android_vendor_samsung_kyleproxx
 
 ### More Information:
 ```sh
