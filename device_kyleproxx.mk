@@ -24,6 +24,7 @@ PRODUCT_COPY_FILES += \
 
 # Configs
 PRODUCT_COPY_FILES += \
+    device/samsung/kyleproxx/audio/audio_policy.conf:system/etc/audio_policy.conf \
     device/samsung/kyleproxx/configs/media_codecs.xml:system/etc/media_codecs.xml
 
 # Releasetools script
@@ -60,6 +61,7 @@ PRODUCT_PACKAGES += \
     audio.r_submix.default \
     audio.primary.default \
     libaudio-resampler \
+    audio.primary.hawaii \
     camera.hawaii \
     gralloc.hawaii \
     hwcomposer.hawaii \
