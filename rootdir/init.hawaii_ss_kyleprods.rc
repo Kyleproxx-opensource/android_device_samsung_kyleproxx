@@ -18,6 +18,9 @@ on init
     symlink /dev/block/mmcblk0p11 /dev/block/param
 
 on post-fs-data
+    # magnetometer calibration, written by the sensors HAL
+    mkdir /data/misc/sensor 0770 system system
+
 # We will remap this as /storage/sdcard with the sdcard fuse tool
     mkdir /data/media 0770 media_rw media_rw
     chown media_rw media_rw /data/media
@@ -493,12 +496,6 @@ on post-fs
         user root
         group root
         oneshot
-
-# Bosch Sensor Deamon
-    service sensord /system/bin/sensord
-        class main
-        user system
-        group system
 
 # RILD
     service ril-daemon /system/bin/rild

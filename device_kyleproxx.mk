@@ -63,6 +63,7 @@ PRODUCT_PACKAGES += \
     gralloc.hawaii \
     hwcomposer.hawaii \
     libuip \
+    sensors.hawaii \
     lights.hawaii \
     power.hawaii \
     libstagefrighthw
