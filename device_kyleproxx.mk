@@ -60,6 +60,7 @@ PRODUCT_PACKAGES += \
     audio.r_submix.default \
     audio.primary.default \
     libaudio-resampler \
+    gralloc.hawaii \
     libuip \
     lights.hawaii \
     power.hawaii \
