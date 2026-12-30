@@ -181,3 +181,6 @@ TARGET_SPECIFIC_HEADER_PATH                 := device/samsung/kyleproxx/include
 # SELinux
 BOARD_SEPOLICY_DIRS += \
     device/samsung/kyleproxx/sepolicy
+
+# Compile the apps during the build: they start faster, also right after an installation
+WITH_DEXPREOPT                              := true
