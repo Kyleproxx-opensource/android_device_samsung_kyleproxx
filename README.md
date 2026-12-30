@@ -24,6 +24,8 @@
 ### Other resource:
   - Kernel source: https://github.com/Kyleproxx-opensource/android_kernel_samsung_kyleproxx
   - Vendor blobs: https://github.com/Kyleproxx-opensource/android_vendor_samsung_kyleproxx
+  - Hardware support (camera, display, audio, RIL): https://github.com/Kyleproxx-opensource/android_hardware_broadcom_hawaii
+  - OpenGL ES driver: https://github.com/Kyleproxx-opensource/android_hardware_broadcom_hawaii-gles
 
 ### More Information:
 ```sh
