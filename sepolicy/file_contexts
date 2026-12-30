@@ -41,7 +41,6 @@
 #
 /system/bin/bkmgrd                              u:object_r:bkmgrd_exec:s0
 /system/bin/glgps                               u:object_r:gpsd_exec:s0
-/system/bin/immvibed                            u:object_r:immvibed_exec:s0
 /system/bin/macloader                           u:object_r:macloader_exec:s0
 /system/bin/setup_fs                            u:object_r:setup_fs_exec:s0
 /system/bin/sensord                             u:object_r:sensord_exec:s0

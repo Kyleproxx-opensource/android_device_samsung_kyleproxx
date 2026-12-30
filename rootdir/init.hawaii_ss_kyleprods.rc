@@ -269,8 +269,6 @@ on boot
     chown gps system /system/bin/glgps
     chmod 0770 /system/bin/glgps
 
-    chown gps system /system/bin/gpslogd
-    chmod 0777 /system/bin/gpslogd
 
     write /sys/class/gpio/export 23
     chown gps system /sys/class/gpio/gpio23/value
@@ -535,19 +533,6 @@ on post-fs
         socket wpa_wlan0 dgram 660 wifi wifi
         disabled
         group system wakelock
-        oneshot
-
-# For WiFi MFG(TestMode)
-    service mfgloader /system/bin/mfgloader
-        class main
-        disabled
-        oneshot
-
-    service wlandutservice /system/bin/wlandutservice
-        class main
-        user system
-        group wifi net_raw net_admin system inet
-        disabled
         oneshot
 
     service macloader /system/bin/macloader
