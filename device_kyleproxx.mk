@@ -67,6 +67,7 @@ PRODUCT_PACKAGES += \
     hwcomposer.hawaii \
     libuip \
     sensors.hawaii \
+    libbrcm_ril \
     libril \
     libcapi2 \
     librpc \
@@ -138,7 +139,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     wifi.interface=wlan0 \
     mobiledata.interfaces=rmnet0 \
-    ro.telephony.ril_class=SamsungBCMRIL \
     persist.radio.multisim.config=none \
     ro.multisim.simslotcount=1 \
     ro.telephony.call_ring.multiple=0 \

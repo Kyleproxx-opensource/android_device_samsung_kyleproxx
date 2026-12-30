@@ -119,8 +119,7 @@ BOARD_CHARGER_ENABLE_SUSPEND                := true
 BOARD_HAL_STATIC_LIBRARIES                  := libhealthd.hawaii
 
 # RIL
-BOARD_PROVIDES_LIBRIL                       := true
-BOARD_RIL_CLASS                             := ../../../device/samsung/kyleproxx/ril/
+SIM_COUNT                                   := 2
 BOARD_GLOBAL_CFLAGS                         += -DDISABLE_ASHMEM_TRACKING
 
 # Camera

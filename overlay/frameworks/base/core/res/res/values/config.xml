@@ -264,4 +264,7 @@
          Otherwise, the buttons will light up whenever the user interacts with the device -->
     <bool name="config_buttonLightOnKeypressOnly">true</bool>
 
+    <!-- The modem leaves SMS and USSD of the SIM toolkit to Android -->
+    <bool name="config_samsung_stk">true</bool>
+
 </resources>

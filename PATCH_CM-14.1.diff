@@ -525,28 +525,6 @@ diff -ur a/system/core/init/service.cpp b/system/core/init/service.cpp
          }
          free(mycon);
          free(fcon);
-diff -ur a/system/core/libnetutils/ifc_utils.c b/system/core/libnetutils/ifc_utils.c
---- a/system/core/libnetutils/ifc_utils.c	2017-05-10 17:13:09.474866058 +0000
-+++ b/system/core/libnetutils/ifc_utils.c	2017-05-10 17:25:08.202371450 +0000
-@@ -737,3 +737,18 @@
- 
-     return 0;
- }
-+// Required for Broadcom RILD
-+int ifc_set_mtu(const char *name, int mtuSz)
-+{
-+    struct ifreq ifr;
-+    int ret;
-+    ifc_init_ifr(name, &ifr);
-+    ifr.ifr_mtu = mtuSz;
-+
-+    ret = ioctl(ifc_ctl_sock, SIOCSIFMTU, &ifr);
-+    if (ret < 0) {
-+        printerr("ifc_set_mtu: SIOCSIFMTU failed: %d\n", ret);
-+    }
-+
-+    return ret;
-+}
 diff -ur a/system/core/libutils/RefBase.cpp b/system/core/libutils/RefBase.cpp
 --- a/system/core/libutils/RefBase.cpp	2017-05-10 17:13:09.474866058 +0000
 +++ b/system/core/libutils/RefBase.cpp	2017-05-10 17:25:08.202371450 +0000
