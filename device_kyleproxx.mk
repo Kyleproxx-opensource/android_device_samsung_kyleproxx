@@ -65,6 +65,7 @@ PRODUCT_PACKAGES += \
     camera.hawaii \
     gralloc.hawaii \
     hwcomposer.hawaii \
+    libGLES_hawaii \
     libuip \
     sensors.hawaii \
     libbrcm_ril \
