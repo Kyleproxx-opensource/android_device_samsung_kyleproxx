@@ -19,7 +19,6 @@
   - WIFI/Bluetooth/FM-Radio: BCM4330
 
 ### Notice:
-  - Apply patch *PATCH_CM-14.1.diff* to root directory of LOS-14.1 source code before build
   - Install *git-lfs* and run `git lfs install` before `repo sync`: the WebView of LineageOS is stored with it
 
 ### Other resource:
