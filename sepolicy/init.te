@@ -8,9 +8,6 @@ allow init root_block_device:blk_file setattr;
 allow init sysfs:lnk_file setattr;
 allow init tmpfs:lnk_file create;
 
-# setup_fs service
-allow init setup_fs_exec:file { execute };
-
 # bluetooth
 allow init hci_attach_dev:chr_file { write };
 
