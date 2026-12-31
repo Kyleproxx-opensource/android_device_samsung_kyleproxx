@@ -19,5 +19,5 @@ include $(CLEAR_VARS)
 LOCAL_SRC_FILES := healthd-hawaii.cpp
 LOCAL_MODULE := libhealthd.hawaii
 LOCAL_MODULE_TAGS := optional
-LOCAL_STATIC_LIBRARIES := libhealthd.default
+LOCAL_HEADER_LIBRARIES := libhealthd_headers
 include $(BUILD_STATIC_LIBRARY)

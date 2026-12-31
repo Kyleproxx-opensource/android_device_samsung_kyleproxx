@@ -35,23 +35,3 @@ healthd_board_battery_update(__attribute__((unused)) struct android::BatteryProp
     // don't log to kernel
     return 1;
 }
-
-void healthd_board_mode_charger_draw_battery(struct android::BatteryProperties*)
-{
-
-}
-
-void healthd_board_mode_charger_battery_update(struct android::BatteryProperties*)
-{
-
-}
-
-void healthd_board_mode_charger_set_backlight(bool)
-{
-
-}
-
-void healthd_board_mode_charger_init()
-{
-
-}
