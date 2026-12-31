@@ -1,0 +1,3 @@
+# libuip waits for the video hardware with these
+eventfd2: 1
+fsync: 1
