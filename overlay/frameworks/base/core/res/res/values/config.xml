@@ -267,4 +267,14 @@
     <!-- The modem leaves SMS and USSD of the SIM toolkit to Android -->
     <bool name="config_samsung_stk">true</bool>
 
+
+    <!-- Values for the GPS HAL -->
+    <string-array translatable="false" name="config_gpsParameters">
+        <item>NTP_SERVER=north-america.pool.ntp.org</item>
+        <item>XTRA_SERVER_1=http://gllto.glpals.com/4day/glo/v2/latest/lto2.dat</item>
+        <item>XTRA_SERVER_2=http://gllto.glpals.com/4day/glo/v2/latest/lto2.dat</item>
+        <item>XTRA_SERVER_3=http://gllto.glpals.com/4day/glo/v2/latest/lto2.dat</item>
+        <item>SUPL_HOST=supl.google.com</item>
+        <item>SUPL_PORT=7276</item>
+    </string-array>
 </resources>
