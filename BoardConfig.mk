@@ -9,10 +9,8 @@ TARGET_CPU_ABI                              := armeabi-v7a
 TARGET_CPU_ABI2                             := armeabi
 TARGET_ARCH_VARIANT                         := armv7-a-neon
 TARGET_CPU_VARIANT                          := cortex-a9
-TARGET_CPU_SMP                              := true
 ARCH_ARM_HAVE_ARMV7A                        := true
 ARCH_ARM_HAVE_VFP                           := true
-ARCH_ARM_HAVE_TLS_REGISTER                  := true
 ARCH_ARM_HAVE_NEON                          := true
 TARGET_BOOTLOADER_BOARD_NAME                := hawaii
 
@@ -24,9 +22,7 @@ BOARD_MKBOOTIMG_ARGS                        := --kernel_offset 0x00008000 --ramd
 BOARD_KERNEL_BASE                           := 0x82000000
 BOARD_KERNEL_PAGESIZE                       := 4096
 BOARD_KERNEL_IMAGE_NAME                     := zImage
-BOARD_KERNEL_OFFSET                         := 0x00008000
 BOARD_RAMDISK_OFFSET                        := 0x01000000
-BOARD_KERNEL_TAGS_OFFSET                    := 0x00000100
 ifeq ($(BUILD_TWRP),true)
     TARGET_KERNEL_CONFIG                    := bcm21664_hawaii_ss_kyleproxx_rev00_recovery_defconfig
 else
@@ -40,10 +36,6 @@ KERNEL_TOOLCHAIN_PREFIX                     := arm-eabi-
 
 # Releasetools
 TARGET_RELEASETOOLS_EXTENSIONS              := device/samsung/kyleproxx/releasetools
-
-# Extended filesystem support
-TARGET_KERNEL_HAVE_EXFAT                    := true
-TARGET_KERNEL_HAVE_NTFS                     := true
 
 # Partition size
 BOARD_BOOTIMAGE_PARTITION_SIZE              := 8388608
@@ -68,8 +60,6 @@ BOARD_CUSTOM_BT_CONFIG                      := device/samsung/kyleproxx/bluetoot
 # Connectivity - Wi-Fi
 BOARD_HAVE_SAMSUNG_WIFI                     := true
 BOARD_WLAN_DEVICE                           := bcmdhd
-BOARD_WLAN_DEVICE_REV                       := bcm4330_b1
-WPA_BUILD_SUPPLICANT                        := true
 BOARD_WPA_SUPPLICANT_DRIVER                 := NL80211
 WPA_SUPPLICANT_VERSION                      := VER_0_8_X
 BOARD_WPA_SUPPLICANT_PRIVATE_LIB            := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
@@ -82,7 +72,6 @@ WIFI_DRIVER_FW_PATH_P2P                     := "/vendor/etc/wifi/bcmdhd_p2p.bin"
 WIFI_DRIVER_MODULE_PATH                     := "/vendor/lib/modules/dhd.ko"
 WIFI_DRIVER_MODULE_NAME                     := "dhd"
 WIFI_DRIVER_MODULE_ARG                      := "firmware_path=/vendor/etc/wifi/bcmdhd_sta.bin nvram_path=/vendor/etc/wifi/nvram_net.txt"
-WIFI_DRIVER_MODULE_AP_ARG                   := "firmware_path=/vendor/etc/wifi/bcmdhd_apsta.bin nvram_path=/vendor/etc/wifi/nvram_net.txt"
 WIFI_BAND                                   := 802_11_ABG
 
 # LightHAL
@@ -93,20 +82,8 @@ TARGET_SCREEN_HEIGHT                        := 800
 TARGET_SCREEN_WIDTH                         := 480
 
 # Hardware rendering
-TARGET_USES_ION                             := true
 TARGET_RUNNING_WITHOUT_SYNC_FRAMEWORK       := true
 TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS       := true
-
-# External apps on SD
-TARGET_EXTERNAL_APPS                        := sdcard1
-
-# OpenGL
-BOARD_USES_HWCOMPOSER                       := true
-BOARD_USE_BGRA_8888                         := true
-
-# BootAnimation
-TARGET_BOOTANIMATION_PRELOAD                := true
-TARGET_BOOTANIMATION_TEXTURE_CACHE          := true
 
 # Charger
 BOARD_CHARGER_ENABLE_SUSPEND                := true
@@ -119,7 +96,6 @@ SIM_COUNT                                   := 2
 
 # Camera
 TARGET_HAS_LEGACY_CAMERA_HAL1               := true
-TARGET_CAMERASERVICE_CLOSES_NATIVE_HANDLES  := true
 
 # Some of our vendor libs have text relocations
 TARGET_NEEDS_PLATFORM_TEXT_RELOCATIONS      := true
@@ -160,15 +136,6 @@ TW_EXCLUDE_SUPERSU                          := true
 TW_NO_CPU_TEMP                              := true
 BOARD_HAS_NO_REAL_SDCARD                    := true
 HAVE_SELINUX                                := true
-
-# Vold
-BOARD_UMS_LUNFILE                           := /sys/class/android_usb/f_mass_storage/lun/file
-TARGET_USE_CUSTOM_LUN_FILE_PATH             := /sys/class/android_usb/android0/f_mass_storage/lun/file
-BOARD_VOLD_EMMC_SHARES_DEV_MAJOR            := true
-BOARD_VOLD_MAX_PARTITIONS                   := 19
-
-# MTP
-BOARD_MTP_DEVICE                            := /dev/mtp_usb
 
 # LineageHW
 BOARD_HARDWARE_CLASS                        := hardware/samsung/lineagehw/ device/samsung/kyleproxx/lineagehw/
