@@ -62,6 +62,26 @@ PRODUCT_PACKAGES += \
     android.hardware.audio@2.0-impl \
     android.hardware.audio.effect@2.0-impl
 
+# GPS HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.gnss@1.0-impl
+
+# Sensors HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.sensors@1.0-impl
+
+# Lights HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.light@2.0-impl
+
+# Power HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.power@1.0-impl
+
+# Vibrator HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator@1.0-impl
+
 # USB accessory
 PRODUCT_PACKAGES += \
     com.android.future.usb.accessory
