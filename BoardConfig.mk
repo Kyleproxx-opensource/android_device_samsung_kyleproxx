@@ -13,6 +13,8 @@ ARCH_ARM_HAVE_ARMV7A                        := true
 ARCH_ARM_HAVE_VFP                           := true
 ARCH_ARM_HAVE_NEON                          := true
 TARGET_BOOTLOADER_BOARD_NAME                := hawaii
+# Version 8 of the binder protocol, as in the kernel
+TARGET_USES_64_BIT_BINDER                   := true
 
 # Assert
 TARGET_OTA_ASSERT_DEVICE                    := kyleprods,kylepro,S7582,S7580,GT-S7582,GT-S7580,hawaii
