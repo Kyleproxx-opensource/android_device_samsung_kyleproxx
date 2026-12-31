@@ -42,8 +42,7 @@ PRODUCT_PACKAGES += \
     e2fsck \
     setup_fs \
     mkfs.f2fs \
-    fsck.f2fs \
-    fibmap.f2fs
+    fsck.f2fs
 
 # GPS/RIL
 PRODUCT_PACKAGES += \
@@ -130,7 +129,6 @@ PRODUCT_PACKAGES += \
     librpc \
     rild \
     lights.hawaii \
-    power.hawaii \
     libstagefrighthw
 
 # Media
@@ -146,10 +144,6 @@ PRODUCT_PACKAGES += \
 # Snap Camera
 PRODUCT_PACKAGES += \
     Snap
-
-# Gello Browser
-PRODUCT_PACKAGES += \
-    Gello
 
 # Recorder
 PRODUCT_PACKAGES += \
@@ -167,7 +161,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PACKAGES += \
     macloader \
     hostapd \
-    libnetcmdiface \
     wpa_supplicant \
     wpa_supplicant.conf
 
