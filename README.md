@@ -21,6 +21,15 @@
 ### Notice:
   - Install *git-lfs* and run `git lfs install` before `repo sync`: the WebView of LineageOS is stored with it
 
+### Build:
+```sh
+$ repo init -u https://github.com/Kyleproxx-opensource/android -b cm-14.1 --git-lfs
+$ repo sync
+$ docker build -t los14-build device/samsung/kyleproxx/docker
+$ device/samsung/kyleproxx/docker/build.sh bacon
+```
+The container has the old Java and tools that this version of Android needs.
+
 ### Other resource:
   - Kernel source: https://github.com/Kyleproxx-opensource/android_kernel_samsung_kyleproxx
   - Vendor blobs: https://github.com/Kyleproxx-opensource/android_vendor_samsung_kyleproxx
