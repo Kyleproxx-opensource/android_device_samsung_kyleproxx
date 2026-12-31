@@ -46,7 +46,6 @@
 /system/bin/macloader                           u:object_r:macloader_exec:s0
 /system/bin/setup_fs                            u:object_r:setup_fs_exec:s0
 /system/bin/sensord                             u:object_r:sensord_exec:s0
-/system/bin/lpm                                 u:object_r:lpm_exec:s0
 # /system/lib(/.*)?                               u:object_r:system_lib:s0
 ###################################
 # Data files
