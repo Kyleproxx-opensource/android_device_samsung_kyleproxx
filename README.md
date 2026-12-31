@@ -1,4 +1,7 @@
-# LineageOS-14.1 Device tree for Samsung GT-S7582/GT-S7580 (kyleprods/kylepro)
+# LineageOS 15.1 (Android 8.1 Oreo) device tree for Samsung GT-S7582/GT-S7580 (kyleprods/kylepro)
+
+This branch is work in progress and has not started on a phone yet. Use `cm-14.1`, Android 7.1
+(Nougat), for daily use.
 
 ### Specs (Physically inspected):
   - CPU: Cortex-A9 (Little endian, Dual Core)
@@ -23,7 +26,7 @@
 
 ### Build:
 ```sh
-$ repo init -u https://github.com/Kyleproxx-opensource/android -b cm-14.1 --git-lfs
+$ repo init -u https://github.com/Kyleproxx-opensource/android -b lineage-15.1 --git-lfs
 $ repo sync
 $ docker build -t los14-build device/samsung/kyleproxx/docker
 $ device/samsung/kyleproxx/docker/build.sh bacon
