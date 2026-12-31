@@ -56,6 +56,7 @@
 /data/.gps.interface.pipe.to_jni                u:object_r:gps_data_file:s0
 /data/.gpsd.lock                                u:object_r:gps_data_file:s0
 /data/glgpsctrl                                 u:object_r:gps_data_file:s0
+/data/gldata.sto                                u:object_r:gps_data_file:s0
 /data/lto2.dat                                  u:object_r:gps_data_file:s0
 /data/ltoStatus.txt                             u:object_r:gps_data_file:s0
 /data/atx/bkmgrdlock                            u:object_r:radio_data_file:s0
