@@ -517,7 +517,6 @@ on property:init.svc.macloader=stopped
 # End of wifi
 
     service gpsd /vendor/bin/glgps -c /vendor/etc/gps/glconfig.xml
-        setenv LD_PRELOAD /vendor/lib/libglgps-compat.so
         class late_start
         user gps
         group system wakelock root inet radio wifi sdcard_rw

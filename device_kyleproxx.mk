@@ -47,8 +47,7 @@ PRODUCT_PACKAGES += \
 # GPS/RIL
 PRODUCT_PACKAGES += \
     gps.hawaii \
-    libstlport \
-    libglgps-compat
+    libstlport
 
 # Display HIDL
 PRODUCT_PACKAGES += \

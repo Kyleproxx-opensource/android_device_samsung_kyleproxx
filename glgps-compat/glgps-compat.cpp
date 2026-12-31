@@ -13,9 +13,8 @@
 
 #include <log/log.h>
 #include <pthread.h>
-#include <stdint.h>
+#include <stddef.h>
 #include <stdlib.h>
-#include <time.h>
 
 extern "C" {
 
@@ -24,11 +23,17 @@ __attribute__((visibility("default"))) void* CRYPTO_malloc(int size, const char*
     return malloc(size);
 }
 
-// android::elapsedRealtime(), milliseconds since the start
-__attribute__((visibility("default"))) int64_t _ZN7android15elapsedRealtimeEv() {
-    struct timespec now;
-    clock_gettime(CLOCK_BOOTTIME, &now);
-    return now.tv_sec * 1000LL + now.tv_nsec / 1000000;
+// std::__node_alloc of STLport: allocates at least size bytes and tells how many
+__attribute__((visibility("default"))) void* _ZNSt12__node_alloc11_M_allocateERj(size_t* size) {
+    *size = (*size + 7) & ~7;
+    void* memory = malloc(*size);
+    if (memory == nullptr) abort();
+    return memory;
+}
+
+__attribute__((visibility("default"))) void _ZNSt12__node_alloc13_M_deallocateEPvj(void* memory,
+                                                                                   size_t) {
+    free(memory);
 }
 
 // android::Singleton<android::SensorManager>: the instance and its lock
