@@ -1,3 +1,8 @@
+# Insecure ADB, the first value of a property counts so this must come before LineageOS's own
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    lineage.service.adb.root=1 \
+    ro.adb.secure=0
+
 # Inherit some common LineageOS stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 

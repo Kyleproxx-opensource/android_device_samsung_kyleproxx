@@ -31,11 +31,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/samsung/kyleproxx/rootdir/check_variant.sh:install/bin/check_variant.sh
 
-# Insecure ADB
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-    ro.secure=0 \
-    ro.adb.secure=0
-
 # Filesystem management tools
 PRODUCT_PACKAGES += \
     make_ext4fs \
