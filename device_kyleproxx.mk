@@ -220,6 +220,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Dalvik heap config
 include frameworks/native/build/phone-xhdpi-1024-dalvik-heap.mk
 
+# Android Go: compile with BUILD_GO=true
+ifeq ($(BUILD_GO),true)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
+endif
+
 $(call inherit-product-if-exists, hardware/broadcom/wlan/bcmdhd/config/config-bcm.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
