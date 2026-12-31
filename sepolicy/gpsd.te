@@ -1,3 +1,13 @@
+# glgps, Broadcom's GPS service
+type gpsd, domain;
+type gpsd_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(gpsd)
+net_domain(gpsd)
+
+allow gpsd gps_device:chr_file rw_file_perms;
+allow gpsd sysfs:file rw_file_perms;
+
 allow gpsd gps_data_file:dir rw_dir_perms;
 allow gpsd gps_data_file:file create_file_perms;
 allow gpsd gps_data_file:fifo_file create_file_perms;
