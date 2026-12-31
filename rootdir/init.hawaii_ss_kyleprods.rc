@@ -526,6 +526,11 @@ on post-fs
         class main
         oneshot
 
+# /system is not mounted while charging: let ueventd give up on firmware files
+# at once, a waiting request blocks the restart when the power key is held
+on charger
+    rm /dev/.booting
+
 # Screen for charging while the phone is off, init.rc starts the class
     service charger /sbin/healthd -c
         class charger
