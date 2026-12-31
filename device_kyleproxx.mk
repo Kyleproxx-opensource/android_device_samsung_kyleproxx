@@ -77,6 +77,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.power@1.0-impl
 
+# Battery HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.health@1.0-impl
+
 # Vibrator HIDL
 PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-impl
