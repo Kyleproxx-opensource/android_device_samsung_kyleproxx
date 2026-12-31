@@ -82,6 +82,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-impl
 
+# Keymaster HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.keymaster@3.0-impl
+
+# DRM HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.drm@1.0-impl
+
 # USB accessory
 PRODUCT_PACKAGES += \
     com.android.future.usb.accessory
