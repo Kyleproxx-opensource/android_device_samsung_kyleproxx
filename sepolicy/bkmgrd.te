@@ -1,5 +1,5 @@
 type bkmgrd, domain;
-type bkmgrd_exec, file_type, exec_type;
+type bkmgrd_exec, exec_type, vendor_file_type, file_type;
 
 init_daemon_domain(bkmgrd)
 
