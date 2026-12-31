@@ -172,8 +172,8 @@ BOARD_VOLD_MAX_PARTITIONS                   := 19
 # MTP
 BOARD_MTP_DEVICE                            := /dev/mtp_usb
 
-# CMHW
-BOARD_HARDWARE_CLASS                        := hardware/samsung/cmhw/ device/samsung/kyleproxx/cmhw/
+# LineageHW
+BOARD_HARDWARE_CLASS                        := hardware/samsung/lineagehw/ device/samsung/kyleproxx/lineagehw/
 
 # SELinux
 BOARD_SEPOLICY_DIRS += \
