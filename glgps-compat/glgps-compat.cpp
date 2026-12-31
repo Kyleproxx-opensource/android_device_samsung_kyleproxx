@@ -1,42 +1,78 @@
 /*
- * Copyright (C) 2015 Pawit Pornkitprasan
+ * Copyright (C) 2026 The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * What glgps, built for Android 4.2, expects from the libraries of Android and doesn't find any
+ * more. The linker refuses to start it when a function is missing, also one that is never called.
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * That is so for everything about sensors: glconfig.xml has SensorsEnable="false". These functions
+ * are empty here, so nothing depends on how the sensor code of an Android version looks.
  */
 
-#include <stdlib.h>
-#include <gui/SensorManager.h>
+#define LOG_TAG "glgps-compat"
 
-namespace android {
+#include <log/log.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <time.h>
+
 extern "C" {
 
-	void *CRYPTO_malloc(int num, const char *file, int line) {
-	    return malloc(num);
-	}
-
-	SensorManager* _ZN7android9SingletonINS_13SensorManagerEE9sInstanceE = NULL;
-
-	Mutex _ZN7android9SingletonINS_13SensorManagerEE5sLockE(Mutex::PRIVATE);
-
-	void* _ZN7android13SensorManagerC1ERKNS_8String16E(void* obj, const String16& opPackageName);
-	void* _ZN7android13SensorManagerC1Ev(void* obj) {
-	    return _ZN7android13SensorManagerC1ERKNS_8String16E(obj, String16());
-	}
-
-	void* _ZN7android13SensorManager16createEventQueueENS_7String8Ei(void* obj, String8 packageName, int mode);
-	void* _ZN7android13SensorManager16createEventQueueEv(void* obj) {
-	    return _ZN7android13SensorManager16createEventQueueENS_7String8Ei(obj, String8(""), 0);
-	}
-
+// BoringSSL has no such function, or one with other parameters
+__attribute__((visibility("default"))) void* CRYPTO_malloc(int size, const char*, int) {
+    return malloc(size);
 }
+
+// android::elapsedRealtime(), milliseconds since the start
+__attribute__((visibility("default"))) int64_t _ZN7android15elapsedRealtimeEv() {
+    struct timespec now;
+    clock_gettime(CLOCK_BOOTTIME, &now);
+    return now.tv_sec * 1000LL + now.tv_nsec / 1000000;
 }
+
+// android::Singleton<android::SensorManager>: the instance and its lock
+__attribute__((visibility("default"))) void* _ZN7android9SingletonINS_13SensorManagerEE9sInstanceE;
+__attribute__((visibility("default"))) pthread_mutex_t
+        _ZN7android9SingletonINS_13SensorManagerEE5sLockE = PTHREAD_MUTEX_INITIALIZER;
+
+// Constructors return the object
+#define CONSTRUCTOR(name)                                          \
+    __attribute__((visibility("default"))) void* name(void* self) { \
+        ALOGW("%s: sensors are not supported", __func__);          \
+        return self;                                               \
+    }
+// 0: no sensor, no event, an empty list
+#define NOTHING(name)                                      \
+    __attribute__((visibility("default"))) void* name() {  \
+        ALOGW("%s: sensors are not supported", __func__);  \
+        return nullptr;                                    \
+    }
+
+CONSTRUCTOR(_ZN7android13SensorManagerC1Ev)
+NOTHING(_ZN7android13SensorManager13getSensorListEPPKPKNS_6SensorE)
+NOTHING(_ZN7android13SensorManager16getDefaultSensorEi)
+
+// It returns an sp<SensorEventQueue>, which the caller has room for
+__attribute__((visibility("default"))) void _ZN7android13SensorManager16createEventQueueEv(
+        void** queue, void*) {
+    ALOGW("%s: sensors are not supported", __func__);
+    *queue = nullptr;
+}
+
+NOTHING(_ZN7android16SensorEventQueue4readEP12ASensorEventj)
+NOTHING(_ZNK7android16SensorEventQueue12enableSensorEPKNS_6SensorE)
+NOTHING(_ZNK7android16SensorEventQueue12setEventRateEPKNS_6SensorEx)
+NOTHING(_ZNK7android16SensorEventQueue13disableSensorEPKNS_6SensorE)
+NOTHING(_ZNK7android16SensorEventQueue5getFdEv)
+
+NOTHING(_ZNK7android6Sensor11getMaxValueEv)
+NOTHING(_ZNK7android6Sensor11getMinDelayEv)
+NOTHING(_ZNK7android6Sensor13getPowerUsageEv)
+NOTHING(_ZNK7android6Sensor13getResolutionEv)
+NOTHING(_ZNK7android6Sensor7getNameEv)
+NOTHING(_ZNK7android6Sensor7getTypeEv)
+NOTHING(_ZNK7android6Sensor9getHandleEv)
+NOTHING(_ZNK7android6Sensor9getVendorEv)
+
+}  // extern "C"

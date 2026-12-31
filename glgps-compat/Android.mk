@@ -19,10 +19,7 @@ LOCAL_SRC_FILES := glgps-compat.cpp
 LOCAL_MODULE := libglgps-compat
 LOCAL_PROPRIETARY_MODULE := true
 LOCAL_MODULE_TAGS := optional
-LOCAL_SHARED_LIBRARIES := \
-	libgui \
-	libutils
-LOCAL_C_INCLUDES += \
-	frameworks/native/include/
+LOCAL_SHARED_LIBRARIES := liblog
+LOCAL_CFLAGS := -Wall -Wextra -Werror
 include $(BUILD_SHARED_LIBRARY)
 
