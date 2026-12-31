@@ -41,9 +41,9 @@
 ###################################
 # System files
 #
-/system/bin/bkmgrd                              u:object_r:bkmgrd_exec:s0
-/system/bin/glgps                               u:object_r:gpsd_exec:s0
-/system/bin/macloader                           u:object_r:macloader_exec:s0
+/vendor/bin/bkmgrd                              u:object_r:bkmgrd_exec:s0
+/vendor/bin/glgps                               u:object_r:gpsd_exec:s0
+/vendor/bin/macloader                           u:object_r:macloader_exec:s0
 /system/bin/setup_fs                            u:object_r:setup_fs_exec:s0
 /system/bin/sensord                             u:object_r:sensord_exec:s0
 # /system/lib(/.*)?                               u:object_r:system_lib:s0

@@ -260,13 +260,13 @@ on boot
     mkdir /data/gps 0770 gps system
     chown gps system /data/gps
     chmod 0770 /data/gps
-    chown gps system /system/etc/gps/glconfig.xml
-    chmod 0660 /system/etc/gps/glconfig.xml
-    chown gps system /system/etc/gps
+    chown gps system /vendor/etc/gps/glconfig.xml
+    chmod 0660 /vendor/etc/gps/glconfig.xml
+    chown gps system /vendor/etc/gps
 
-    chmod 0770 /system/etc/gps
-    chown gps system /system/bin/glgps
-    chmod 0770 /system/bin/glgps
+    chmod 0770 /vendor/etc/gps
+    chown gps system /vendor/bin/glgps
+    chmod 0770 /vendor/bin/glgps
 
 
     write /sys/class/gpio/export 23
@@ -510,14 +510,14 @@ on property:init.svc.macloader=stopped
         chmod 0660 /data/.rev
 # End of wifi
 
-    service gpsd /system/bin/glgps -c /system/etc/gps/glconfig.xml
-        setenv LD_PRELOAD /system/lib/libglgps-compat.so
+    service gpsd /vendor/bin/glgps -c /vendor/etc/gps/glconfig.xml
+        setenv LD_PRELOAD /vendor/lib/libglgps-compat.so
         class late_start
         user gps
         group system wakelock root inet radio wifi sdcard_rw
 
 # Run bkmgrd automatically on startup
-    service bkmgrd /system/bin/bkmgrd
+    service bkmgrd /vendor/bin/bkmgrd
         class main
         oneshot
         user root
