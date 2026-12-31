@@ -30,7 +30,7 @@ int main()
     }
     for (const char *mime : { "", "video/mp4", "video/webm", "audio/mp4" })
         printf("supported %s: %d\n", mime, drm->isCryptoSchemeSupported(WIDEVINE, String8(mime)));
-    status_t err = drm->createPlugin(WIDEVINE);
+    status_t err = drm->createPlugin(WIDEVINE, String8("widevine_test"));
     printf("createPlugin: %d\n", err);
     if (err)
         return 1;

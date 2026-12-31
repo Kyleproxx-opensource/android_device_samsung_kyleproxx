@@ -25,10 +25,10 @@
 #include <gui/ISurfaceComposer.h>
 #include <gui/Surface.h>
 #include <gui/SurfaceComposerClient.h>
-#include <NdkMediaCodec.h>
-#include <NdkMediaCrypto.h>
-#include <NdkMediaDrm.h>
-#include <NdkMediaExtractor.h>
+#include <media/NdkMediaCodec.h>
+#include <media/NdkMediaCrypto.h>
+#include <media/NdkMediaDrm.h>
+#include <media/NdkMediaExtractor.h>
 #include <ui/DisplayInfo.h>
 
 using namespace android;
