@@ -172,6 +172,9 @@ BOARD_MTP_DEVICE                            := /dev/mtp_usb
 # LineageHW
 BOARD_HARDWARE_CLASS                        := hardware/samsung/lineagehw/ device/samsung/kyleproxx/lineagehw/
 
+# HIDL
+DEVICE_MANIFEST_FILE                        := device/samsung/kyleproxx/manifest.xml
+
 # SELinux
 BOARD_SEPOLICY_DIRS += \
     device/samsung/kyleproxx/sepolicy
