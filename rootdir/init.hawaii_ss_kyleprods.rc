@@ -39,7 +39,6 @@ on post-fs-data
     mkdir /data/misc/wifi 0775 wifi system
     mkdir /data/misc/wifi/sockets 0770 wifi wifi
     mkdir /data/misc/dhcp 0775 dhcp dhcp
-    mkdir /system/etc/wifi 0775 wifi wifi
     chown system system /efs/wifi/.mac.info
     chmod 0664 /efs/wifi/.mac.info
     chown system system /efs/imei/.nvmac.info
@@ -282,7 +281,6 @@ on boot
 # For bluetooth. permission for host interface
     chown root bluetooth /dev/ttyS0
     chmod 0777 /dev/ttyS0
-    
 # For Multi CSC
     chown radio radio /proc/LinuStoreIII/efs_info
     chmod 0664 /proc/LinuStoreIII/efs_info
@@ -495,7 +493,7 @@ on post-fs
         group system wakelock
         oneshot
 
-    service macloader /system/bin/macloader
+    service macloader /vendor/bin/macloader
         class main
         oneshot
 
