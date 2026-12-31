@@ -257,8 +257,9 @@ on boot
     setprop fb.force.dithering 1
 
 # Permissions for gps.
-    mkdir /data/gps 0770 gps system
-    chown gps system /data/gps
+    # rild, which runs as radio, makes pipes to glgps here
+    mkdir /data/gps 0770 gps radio
+    chown gps radio /data/gps
     chmod 0770 /data/gps
     chown gps system /vendor/etc/gps/glconfig.xml
     chmod 0660 /vendor/etc/gps/glconfig.xml
