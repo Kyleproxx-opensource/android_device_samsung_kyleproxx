@@ -499,10 +499,10 @@ on post-fs
         oneshot
 
 # Screen for charging while the phone is off, init.rc starts the class
-    service charger /sbin/healthd -c
+    service charger /charger
         class charger
         critical
-        seclabel u:r:healthd:s0
+        seclabel u:r:charger:s0
 
 on property:init.svc.macloader=stopped
         chown system root /data/.cid.info

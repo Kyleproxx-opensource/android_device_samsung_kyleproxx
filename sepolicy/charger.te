@@ -1,2 +1,2 @@
 # The screen for charging while the phone is off draws on /dev/graphics/fb0
-allow healthd gpu_device:chr_file rw_file_perms;
+allow charger gpu_device:chr_file rw_file_perms;

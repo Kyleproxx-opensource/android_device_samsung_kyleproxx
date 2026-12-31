@@ -77,6 +77,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.power@1.0-impl
 
+# Screen for charging while the phone is off
+PRODUCT_PACKAGES += \
+    charger \
+    charger_res_images
+
 # Battery HIDL
 PRODUCT_PACKAGES += \
     android.hardware.health@1.0-impl
