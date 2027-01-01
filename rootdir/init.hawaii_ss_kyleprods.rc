@@ -7,6 +7,9 @@ on early-init
     chown system system /sys/devices/platform/pwm-backlight.0/backlight/panel/brightness
 
 on init
+    # the kernel has no eBPF
+    setprop ro.kernel.ebpf.supported false
+
     mkdir /tmp
     mount tmpfs tmpfs /tmp
     chmod 1775 /tmp

@@ -71,6 +71,9 @@ WIFI_DRIVER_MODULE_ARG                      := "firmware_path=/vendor/etc/wifi/b
 WIFI_BAND                                   := 802_11_ABG
 TARGET_FS_CONFIG_GEN                        := device/samsung/kyleproxx/config.fs
 
+# Connectivity - the kernel has no eBPF
+TARGET_NEEDS_NETD_DIRECT_CONNECT_RULE       := true
+
 # Resolution
 TARGET_SCREEN_HEIGHT                        := 800
 TARGET_SCREEN_WIDTH                         := 480
