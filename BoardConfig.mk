@@ -9,9 +9,6 @@ TARGET_CPU_ABI                              := armeabi-v7a
 TARGET_CPU_ABI2                             := armeabi
 TARGET_ARCH_VARIANT                         := armv7-a-neon
 TARGET_CPU_VARIANT                          := cortex-a9
-ARCH_ARM_HAVE_ARMV7A                        := true
-ARCH_ARM_HAVE_VFP                           := true
-ARCH_ARM_HAVE_NEON                          := true
 TARGET_BOOTLOADER_BOARD_NAME                := hawaii
 # Version 8 of the binder protocol, as in the kernel
 TARGET_USES_64_BIT_BINDER                   := true
