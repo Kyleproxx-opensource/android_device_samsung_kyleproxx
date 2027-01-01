@@ -22,11 +22,7 @@ BOARD_KERNEL_BASE                           := 0x82000000
 BOARD_KERNEL_PAGESIZE                       := 4096
 BOARD_KERNEL_IMAGE_NAME                     := zImage
 BOARD_RAMDISK_OFFSET                        := 0x01000000
-ifeq ($(BUILD_TWRP),true)
-    TARGET_KERNEL_CONFIG                    := bcm21664_hawaii_ss_kyleproxx_rev00_recovery_defconfig
-else
-    TARGET_KERNEL_CONFIG                    := bcm21664_hawaii_ss_kyleprods_rev00_lineage_defconfig
-endif
+TARGET_KERNEL_CONFIG                        := bcm21664_hawaii_ss_kyleprods_rev00_lineage_defconfig
 TARGET_KERNEL_SOURCE                        := kernel/samsung/kyleproxx
 
 # Kernel toolchain
@@ -103,12 +99,7 @@ SIM_COUNT                                   := 2
 TARGET_HAS_LEGACY_CAMERA_HAL1               := true
 
 # Recovery
-# Compile with BUILD_TWRP=true when build TWRP recovery
-ifeq ($(BUILD_TWRP),true)
-    TARGET_RECOVERY_FSTAB                   := device/samsung/kyleproxx/rootdir/twrp.fstab.hawaii_ss_kyleprods
-else
-    TARGET_RECOVERY_FSTAB                   := device/samsung/kyleproxx/rootdir/fstab.hawaii_ss_kyleprods
-endif
+TARGET_RECOVERY_FSTAB                       := device/samsung/kyleproxx/rootdir/fstab.hawaii_ss_kyleprods
 TARGET_USE_CUSTOM_LUN_FILE_PATH             := /sys/class/android_usb/android0/f_mass_storage/lun/file
 TARGET_USERIMAGES_USE_EXT4                  := true
 TARGET_USERIMAGES_USE_F2FS                  := true
@@ -119,25 +110,6 @@ BOARD_USES_MMCUTILS                         := true
 BOARD_USE_USB_MASS_STORAGE_SWITCH           := true
 BOARD_SUPPRESS_EMMC_WIPE                    := true
 TARGET_RECOVERY_DENSITY                     := hdpi
-
-# TWRP
-DEVICE_RESOLUTION                           := 480x800
-TW_MAX_BRIGHTNESS                           := 255
-TW_CUSTOM_BATTERY_PATH                      := /sys/class/power_supply/battery
-TW_BRIGHTNESS_PATH                          := /sys/class/backlight/panel/brightness
-RECOVERY_SDCARD_ON_DATA                     := true
-TW_NO_REBOOT_BOOTLOADER                     := true
-TW_INCLUDE_CRYPTO                           := true
-RECOVERY_GRAPHICS_USE_LINELENGTH            := true
-TW_INTERNAL_STORAGE_PATH                    := /data/media
-TW_INTERNAL_STORAGE_MOUNT_POINT             := sdcard
-TW_EXTERNAL_STORAGE_PATH                    := /external_sd
-TW_EXTERNAL_STORAGE_MOUNT_POINT             := external_sd
-TW_DEFAULT_EXTERNAL_STORAGE                 := true
-TW_EXCLUDE_SUPERSU                          := true
-TW_NO_CPU_TEMP                              := true
-BOARD_HAS_NO_REAL_SDCARD                    := true
-HAVE_SELINUX                                := true
 
 # LineageHW
 BOARD_HARDWARE_CLASS                        := hardware/samsung/lineagehw/ device/samsung/kyleproxx/lineagehw/
