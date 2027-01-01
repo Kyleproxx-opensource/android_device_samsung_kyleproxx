@@ -26,7 +26,7 @@ TARGET_KERNEL_CONFIG                        := bcm21664_hawaii_ss_kyleprods_rev0
 TARGET_KERNEL_SOURCE                        := kernel/samsung/kyleproxx
 
 # Kernel toolchain
-KERNEL_TOOLCHAIN                            := $(ANDROID_BUILD_TOP)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.7/bin
+KERNEL_TOOLCHAIN                            := $(abspath prebuilts/gcc/linux-x86/arm/arm-eabi-4.7/bin)
 KERNEL_TOOLCHAIN_PREFIX                     := arm-eabi-
 
 # Prepare the apps in the build, so that the phone doesn't have to do it
