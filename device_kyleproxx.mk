@@ -220,6 +220,20 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Dalvik heap config
 include frameworks/native/build/phone-xhdpi-1024-dalvik-heap.mk
 
+# Compile the most used apps to machine code: they start up to a quarter faster
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Contacts \
+    DeskClock \
+    Dialer \
+    ExactCalculator \
+    Gallery2 \
+    Jelly \
+    LatinIME \
+    Snap \
+    SystemUI \
+    Trebuchet \
+    messaging
+
 # Android Go: compile with BUILD_GO=true
 ifeq ($(BUILD_GO),true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
