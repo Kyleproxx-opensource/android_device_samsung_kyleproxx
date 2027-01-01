@@ -40,9 +40,8 @@ PRODUCT_COPY_FILES += \
 
 # Filesystem management tools
 PRODUCT_PACKAGES += \
-    make_ext4fs \
     e2fsck \
-    mkfs.f2fs \
+    make_f2fs \
     fsck.f2fs
 
 # GPS/RIL
@@ -54,7 +53,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl \
     android.hardware.graphics.mapper@2.0-impl \
-    android.hardware.graphics.composer@2.1-impl
+    android.hardware.graphics.composer@2.1-service
 
 # Audio HIDL
 PRODUCT_PACKAGES += \
@@ -156,15 +155,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     media.stagefright.legacyencoder=true \
     media.stagefright.less-secure=true
 
-# IPv6 tethering
-PRODUCT_PACKAGES += \
-    ebtables \
-    ethertypes
-
-# Snap Camera
-PRODUCT_PACKAGES += \
-    Snap
-
 # Recorder
 PRODUCT_PACKAGES += \
     Recorder
@@ -249,6 +239,7 @@ include frameworks/native/build/phone-xhdpi-1024-dalvik-heap.mk
 
 # Compile the most used apps to machine code: they start up to a quarter faster
 PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Aperture \
     Contacts \
     DeskClock \
     Dialer \
@@ -256,10 +247,9 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
     Gallery2 \
     Jelly \
     LatinIME \
-    Snap \
+    messaging \
     SystemUI \
-    Trebuchet \
-    messaging
+    Trebuchet
 
 # Aurora Store, built from its latest source: leave it out with WITH_AURORA=false
 ifneq ($(WITH_AURORA),false)
