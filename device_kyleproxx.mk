@@ -212,6 +212,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sys.fw.dex2oat_thread_count=2
 
+# SurfaceFlinger: the display driver has no fences, and virtual displays go through the HWC
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.surface_flinger.running_without_sync_framework=true \
+    ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
+
 # Low-RAM configs
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sys.fw.bg_apps_limit=12 \

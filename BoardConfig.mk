@@ -21,7 +21,6 @@ BOARD_MKBOOTIMG_ARGS                        := --kernel_offset 0x00008000 --ramd
 BOARD_KERNEL_BASE                           := 0x82000000
 BOARD_KERNEL_PAGESIZE                       := 4096
 BOARD_KERNEL_IMAGE_NAME                     := zImage
-BOARD_RAMDISK_OFFSET                        := 0x01000000
 TARGET_KERNEL_CONFIG                        := bcm21664_hawaii_ss_kyleprods_rev00_lineage_defconfig
 TARGET_KERNEL_SOURCE                        := kernel/samsung/kyleproxx
 
@@ -40,10 +39,7 @@ BOARD_BOOTIMAGE_PARTITION_SIZE              := 8388608
 # //Fake Values to workaround build
 BOARD_RECOVERYIMAGE_PARTITION_SIZE          := 10279424
 # //
-# The recovery of 8.1 is larger, gzip does not make it small enough
-LZMA_RAMDISK_TARGETS                        := recovery
 BOARD_SYSTEMIMAGE_PARTITION_SIZE            := 1200283648
-BOARD_SYSTEMIMAGE_JOURNAL_SIZE              := 0
 # Actual size is 2382364672
 # Reduced by 16384 to fix device encryption.
 BOARD_USERDATAIMAGE_PARTITION_SIZE          := 2382348288
@@ -75,16 +71,9 @@ WIFI_DRIVER_MODULE_ARG                      := "firmware_path=/vendor/etc/wifi/b
 WIFI_BAND                                   := 802_11_ABG
 TARGET_FS_CONFIG_GEN                        := device/samsung/kyleproxx/config.fs
 
-# LightHAL
-TARGET_PROVIDES_LIBLIGHT                    := true
-
 # Resolution
 TARGET_SCREEN_HEIGHT                        := 800
 TARGET_SCREEN_WIDTH                         := 480
-
-# Hardware rendering
-TARGET_RUNNING_WITHOUT_SYNC_FRAMEWORK       := true
-TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS       := true
 
 # Charger
 BOARD_CHARGER_ENABLE_SUSPEND                := true
@@ -92,27 +81,15 @@ BOARD_CHARGER_ENABLE_SUSPEND                := true
 # libhealthd
 BOARD_HAL_STATIC_LIBRARIES                  := libhealthd.hawaii
 
-# RIL
-SIM_COUNT                                   := 2
-
 # Camera
 TARGET_HAS_LEGACY_CAMERA_HAL1               := true
 
 # Recovery
 TARGET_RECOVERY_FSTAB                       := device/samsung/kyleproxx/rootdir/fstab.hawaii_ss_kyleprods
-TARGET_USE_CUSTOM_LUN_FILE_PATH             := /sys/class/android_usb/android0/f_mass_storage/lun/file
 TARGET_USERIMAGES_USE_EXT4                  := true
 TARGET_USERIMAGES_USE_F2FS                  := true
 TARGET_RECOVERY_PIXEL_FORMAT                := BGRA_8888
-BOARD_HAS_NO_MISC_PARTITION                 := true
-BOARD_RECOVERY_HANDLES_MOUNT                := true
-BOARD_USES_MMCUTILS                         := true
-BOARD_USE_USB_MASS_STORAGE_SWITCH           := true
-BOARD_SUPPRESS_EMMC_WIPE                    := true
 TARGET_RECOVERY_DENSITY                     := hdpi
-
-# LineageHW
-BOARD_HARDWARE_CLASS                        := hardware/samsung/lineagehw/ device/samsung/kyleproxx/lineagehw/
 
 # HIDL
 DEVICE_MANIFEST_FILE                        := device/samsung/kyleproxx/manifest.xml
