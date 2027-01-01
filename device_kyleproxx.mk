@@ -204,6 +204,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.multisim.simslotcount=1 \
     ro.telephony.call_ring.multiple=0 \
     camera2.portability.force_api=1 \
+    ro.adb.nonblocking_ffs=false \
     ro.sys.sdcardfs=true
 
 # Enable Google-specific location features,
