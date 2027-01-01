@@ -1,6 +1,7 @@
 # LineageOS 15.1 (Android 8.1 Oreo) device tree for Samsung GT-S7582/GT-S7580 (kyleprods/kylepro)
 
-This branch is work in progress and has not started on a phone yet. Use `cm-14.1`, Android 7.1
+This branch is work in progress. Display, Wi-Fi, camera, hardware video and sensors
+work, calls and mobile data have not been tested yet. Use `cm-14.1`, Android 7.1
 (Nougat), for daily use.
 
 ### Specs (Physically inspected):
