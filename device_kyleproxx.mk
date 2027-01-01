@@ -234,6 +234,12 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
     Trebuchet \
     messaging
 
+# Aurora Store, built from its latest source: leave it out with WITH_AURORA=false
+ifneq ($(WITH_AURORA),false)
+PRODUCT_PACKAGES += \
+    AuroraStore
+endif
+
 # Android Go: compile with BUILD_GO=true
 ifeq ($(BUILD_GO),true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
