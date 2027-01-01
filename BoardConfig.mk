@@ -92,8 +92,10 @@ TARGET_RECOVERY_PIXEL_FORMAT                := BGRA_8888
 TARGET_RECOVERY_DENSITY                     := hdpi
 
 # HIDL
+PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE     := true
 DEVICE_MANIFEST_FILE                        := device/samsung/kyleproxx/manifest.xml
 
 # SELinux
-BOARD_SEPOLICY_DIRS += \
+SELINUX_IGNORE_NEVERALLOWS                  := true
+BOARD_VENDOR_SEPOLICY_DIRS += \
     device/samsung/kyleproxx/sepolicy
