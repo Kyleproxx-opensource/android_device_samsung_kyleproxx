@@ -52,12 +52,14 @@ PRODUCT_PACKAGES += \
 
 # Audio HIDL
 PRODUCT_PACKAGES += \
-    android.hardware.audio@2.0-impl \
-    android.hardware.audio.effect@2.0-impl
+    android.hardware.audio@7.0-impl \
+    android.hardware.audio.effect@7.0-impl \
+    android.hardware.audio.service
 
 # GPS HIDL
 PRODUCT_PACKAGES += \
-    android.hardware.gnss@1.0-impl
+    android.hardware.gnss@1.0-impl \
+    android.hardware.gnss@1.0-service
 
 # Sensors HIDL
 PRODUCT_PACKAGES += \
@@ -65,31 +67,39 @@ PRODUCT_PACKAGES += \
 
 # Lights HIDL
 PRODUCT_PACKAGES += \
-    android.hardware.light@2.0-impl
+    android.hardware.light@2.0-impl \
+    android.hardware.light@2.0-service
 
 # Power HIDL
 PRODUCT_PACKAGES += \
-    android.hardware.power@1.0-impl
+    android.hardware.power@1.0-impl \
+    android.hardware.power@1.0-service
 
 # Battery HIDL
 PRODUCT_PACKAGES += \
-    android.hardware.health@1.0-impl
+    android.hardware.health@2.1-impl \
+    android.hardware.health@2.1-service
 
 # Vibrator HIDL
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-impl
+    android.hardware.vibrator@1.0-impl \
+    android.hardware.vibrator@1.0-service
 
-# Keymaster HIDL
+# Keymaster and gatekeeper HIDL, in software
 PRODUCT_PACKAGES += \
-    android.hardware.keymaster@3.0-impl
+    android.hardware.gatekeeper@1.0-service.software \
+    android.hardware.keymaster@3.0-impl \
+    android.hardware.keymaster@3.0-service
 
 # DRM HIDL
 PRODUCT_PACKAGES += \
-    android.hardware.drm@1.0-impl
+    android.hardware.drm@1.0-impl \
+    android.hardware.drm@1.0-service-lazy
 
 # Bluetooth HIDL
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0-impl \
+    android.hardware.bluetooth@1.0-service \
     libbt-vendor
 
 # Wi-Fi HIDL
@@ -99,13 +109,18 @@ PRODUCT_PACKAGES += \
 
 # Camera HIDL
 PRODUCT_PACKAGES += \
-    android.hardware.camera.provider@2.4-impl \
-    android.hardware.camera.provider@2.4-service \
-    camera.device@1.0-impl
+    android.hardware.camera.provider@2.4-impl-legacy \
+    android.hardware.camera.provider@2.4-service-lazy \
+    camera.device@1.0-impl-legacy
 
-# USB accessory
+# USB
 PRODUCT_PACKAGES += \
+    android.hardware.usb@1.0-service.basic \
     com.android.future.usb.accessory
+
+# RIL HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.radio.config@1.0-service
 
 # Misc other modules
 PRODUCT_PACKAGES += \

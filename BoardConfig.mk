@@ -78,9 +78,6 @@ TARGET_SCREEN_WIDTH                         := 480
 # Charger
 BOARD_CHARGER_ENABLE_SUSPEND                := true
 
-# libhealthd
-BOARD_HAL_STATIC_LIBRARIES                  := libhealthd.hawaii
-
 # Camera
 TARGET_HAS_LEGACY_CAMERA_HAL1               := true
 
