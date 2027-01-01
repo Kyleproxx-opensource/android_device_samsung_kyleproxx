@@ -237,7 +237,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Low-RAM configs
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sys.fw.bg_apps_limit=12 \
-    config.disable_atlas=true
+    config.disable_atlas=true \
+    ro.config.max_starting_bg=1 \
+    ro.lmk.critical=0 \
+    ro.lmk.low=950 \
+    ro.lmk.swap_free_low_percentage=15 \
+    ro.lmk.use_psi=false
 
 # Dalvik heap config
 include frameworks/native/build/phone-xhdpi-1024-dalvik-heap.mk
