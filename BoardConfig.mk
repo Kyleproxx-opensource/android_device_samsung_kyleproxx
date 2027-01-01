@@ -36,10 +36,8 @@ TARGET_KERNEL_SOURCE                        := kernel/samsung/kyleproxx
 KERNEL_TOOLCHAIN                            := $(ANDROID_BUILD_TOP)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.7/bin
 KERNEL_TOOLCHAIN_PREFIX                     := arm-eabi-
 
-# Android Go: prepare the apps in the build, so that the phone doesn't have to do it
-ifeq ($(BUILD_GO),true)
-    WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
-endif
+# Prepare the apps in the build, so that the phone doesn't have to do it
+WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
 
 # Releasetools
 TARGET_RELEASETOOLS_EXTENSIONS              := device/samsung/kyleproxx/releasetools
