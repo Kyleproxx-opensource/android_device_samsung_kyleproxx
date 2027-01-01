@@ -11,6 +11,7 @@ DEVICE_PACKAGE_OVERLAYS += device/samsung/kyleproxx/overlay
 # Init files
 PRODUCT_COPY_FILES += \
     device/samsung/kyleproxx/rootdir/fstab.hawaii_ss_kyleprods:root/fstab.hawaii_ss_kyleprods \
+    device/samsung/kyleproxx/rootdir/fstab.hawaii_ss_kyleprods:$(TARGET_COPY_OUT_RAMDISK)/fstab.hawaii_ss_kyleprods \
     device/samsung/kyleproxx/rootdir/init.hawaii_ss_kyleprods.rc:root/init.hawaii_ss_kyleprods.rc \
     device/samsung/kyleproxx/rootdir/init.bcm2166x.usb.rc:root/init.bcm2166x.usb.rc \
     device/samsung/kyleproxx/rootdir/init.log.rc:root/init.log.rc \
